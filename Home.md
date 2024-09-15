@@ -3,6 +3,7 @@
 # 容器的创建
 
 ## docker run
+```
 docker run -d \
   --name auto_symlink \
   -e TZ=Asia/Shanghai \
@@ -13,11 +14,13 @@ docker run -d \
   --user 0:0 \
   --restart unless-stopped \
   shenxianmq/auto_symlink:latest
+```
 
 注意cd2的挂载文件夹的rslave模式,你必须映射你的挂载点的上级目录才行,不能再往下映射了,否则cd2掉盘后再挂载,会导致无法访问挂载文件夹的内容,以及实时监控失效等问题
 
 ## docker-compose
 
+```
 version: '3'
 
 services:
@@ -36,6 +39,7 @@ services:
       - /volume1/docker/auto_symlink/config:/app/config
       - /volume1/docker/auto_symlink/backup:/app/backup
     restart: unless-stopped
+```
 
 # 目录映射与cd2挂载
 
