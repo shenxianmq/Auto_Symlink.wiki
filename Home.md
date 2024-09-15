@@ -55,7 +55,7 @@ services:
 
 # 掉盘检测
 
-# 什么是掉盘检测？
+什么是掉盘检测？
 
 cd2的挂载有时候会不稳定，出现短暂性的掉盘，ck失效也会导致掉盘，因此需要进行掉盘检测
 
@@ -98,19 +98,3 @@ cd2的挂载有时候会不稳定，出现短暂性的掉盘，ck失效也会导
 <img width="717" alt="image" src="https://github.com/user-attachments/assets/6cf9862d-7a65-4108-ba5b-23cfd3e9c194">
 
 - 保存当前配置后，重启AS即可
-
-# 软链接｜Strm Local模式无法播放
-
-你需要把cd2的路径也映射给Emby，映射方式要和cd2映射给AS的方式一致，比如AS的cd2映射是/volume1/CloudNAS:CloudNAS:rslave，在Emby中的映射也需要为/volume1/CloudNAS:CloudNAS:rslave
-
-# alist模式下strm无法播放
-
-**注意:**挂载类型为alist时，需要去alist中的**全局**和**存储**中添加的网盘中关闭签名，关闭方法如下图
-
-<img width="683" alt="image" src="https://github.com/user-attachments/assets/f8afb949-a622-45bc-acf9-1df9c5c8cf90">
-
-<img width="560" alt="image" src="https://github.com/user-attachments/assets/6b0c5d52-8e3e-429f-abca-7d32479e035f">
-
-
-
-
