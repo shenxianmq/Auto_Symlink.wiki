@@ -1,6 +1,6 @@
-# **使用需知**
+**使用需知**
 
-## 目录映射与cd2挂载
+# 目录映射与cd2挂载
 
 对于docker容器的目录映射，我的建议是：
 
@@ -11,5 +11,69 @@
 /.../CloudNAS/CloudDrive2下，如把115网盘挂载到/.../CloudNAS/CloudDrive2/115，在做目录映射的时候就是/.../CloudNAS:/.../CloudNAS:rslave，注意，只能映射到CloudNAS，否则会出问题
 
 - 关于cd2的网盘挂载，cd2的网盘挂载，推荐直接将整个网盘挂载下来，不推荐挂载某个文件夹，原因如上，单独挂载某个文件夹，在后续拼接路径上容易出问题
+
+# 更改配置好没有生效
+
+部分配置更改后需要重新启动容器才行，遇到配置没有生效的情况请重启AS即可
+
+# 掉盘检测
+
+# AutoSymlink-Readme
+## 什么是掉盘检测？
+cd2的挂载有时候会不稳定，出现短暂性的掉盘，ck失效也会导致掉盘，因此需要进行掉盘检测
+
+## 掉盘检测的设置教程:
+
+1.先在本地创建一个文本文件,注意,**这个文件不能是空文件,里面随便写几个字符**,文件名称可以自定义,比如我的文件名"sign.txt",然后上传到你要检测的网盘中的某个文件夹,比如我要指定的文件夹是"/Users/shenxian/CloudNAS/CloudDrive2/115/看剧/Nas"
+
+2.如下图，点击浏览，找到刚刚上传的文件夹,选中它，点击保存后，再后面加上"/sign.txt"，完整的路径为 "/Users/shenxian/CloudNAS/CloudDrive2/115/看剧/Nas"
+
+<img width="782" alt="image" src="https://github.com/user-attachments/assets/9d85722e-801a-4dba-a43d-b3a04bdf55c5">
+
+<img width="481" alt="image" src="https://github.com/user-attachments/assets/d737577b-5cae-4107-9c92-70500689f41d">
+
+<img width="813" alt="image" src="https://github.com/user-attachments/assets/8b725f92-d919-4a57-a58f-690e4f2f13fc">
+
+3.获取文件链接
+
+（1）挂载类型为cd2:打开cd2网页，找到刚刚的文件，选中这个文件，右键上方菜单栏中的下载图标，点击复制链接，获取到的链接为"http://192.168.9.89:19798/static/http/localhost:19798/False/%2F115%2F%E7%9C%8B%E5%89%A7%2FNas%2Fsign.txt"
+
+<img width="655" alt="image" src="https://github.com/user-attachments/assets/537dff0d-fbbc-40c6-836a-7845467d6a42">
+
+<img width="609" alt="image" src="https://github.com/user-attachments/assets/18488c57-fe7b-40b2-9894-aa69e00d10eb">
+
+（2）挂载类型为alist:打开alist的网页，找到刚刚的文件，右键复制链接，获取到的链接为"http://192.168.9.89:5244/d/115/%E7%9C%8B%E5%89%A7/Nas/sign.txt"
+
+注意要把链接里的"/d"给去掉 => "http://192.168.9.89:5244/115/%E7%9C%8B%E5%89%A7/Nas/sign.txt"
+
+<img width="716" alt="image" src="https://github.com/user-attachments/assets/ff460f57-0e48-43f4-92c8-eaa77248a186">
+
+**注意:**挂载类型为alist时，需要去alist中的**全局**和**存储**中添加的网盘中关闭签名，关闭方法如下图
+
+<img width="683" alt="image" src="https://github.com/user-attachments/assets/f8afb949-a622-45bc-acf9-1df9c5c8cf90">
+
+<img width="560" alt="image" src="https://github.com/user-attachments/assets/6b0c5d52-8e3e-429f-abca-7d32479e035f">
+
+
+
+将上面获取的链接填入"文件链接"中
+
+<img width="717" alt="image" src="https://github.com/user-attachments/assets/6cf9862d-7a65-4108-ba5b-23cfd3e9c194">
+
+4.保存当前配置后，重启AS即可
+
+# 软链接｜Strm Local模式无法播放
+
+你需要把cd2的路径也映射给Emby，映射方式要和cd2映射给AS的方式一致，比如AS的cd2映射是/volume1/CloudNAS:CloudNAS:rslave，在Emby中的映射也需要为/volume1/CloudNAS:CloudNAS:rslave
+
+# alist模式下strm无法播放
+
+**注意:**挂载类型为alist时，需要去alist中的**全局**和**存储**中添加的网盘中关闭签名，关闭方法如下图
+
+<img width="683" alt="image" src="https://github.com/user-attachments/assets/f8afb949-a622-45bc-acf9-1df9c5c8cf90">
+
+<img width="560" alt="image" src="https://github.com/user-attachments/assets/6b0c5d52-8e3e-429f-abca-7d32479e035f">
+
+
 
 
