@@ -1,5 +1,42 @@
 **使用需知**
 
+# 容器的创建
+
+## docker run
+docker run -d \
+  --name auto_symlink \
+  -e TZ=Asia/Shanghai \
+  -v /volume1/CloudNAS:/volume1/CloudNAS:rslave \
+  -v /volume2/Media:/Media \
+  -v /volume1/docker/auto_symlink/config:/app/config \
+  -p 8095:8095 \
+  --user 0:0 \
+  --restart unless-stopped \
+  shenxianmq/auto_symlink:latest
+
+注意cd2的挂载文件夹的rslave模式,你必须映射你的挂载点的上级目录才行,不能再往下映射了,否则cd2掉盘后再挂载,会导致无法访问挂载文件夹的内容,以及实时监控失效等问题
+
+## docker-compose
+
+version: '3'
+
+services:
+  auto_symlink:
+    image: shenxianmq/auto_symlink:latest
+    container_name: auto_symlink
+    environment:
+      - TZ=Asia/Shanghai
+    user: "0:0"
+    ports:
+      - 8095:8095
+    volumes:
+      - /volume1/CloudNAS:/volume1/CloudNAS:rslave
+      - /volume1/Symlink:/Symlink
+      - /volume2/Media:/volume2/Media
+      - /volume1/docker/auto_symlink/config:/app/config
+      - /volume1/docker/auto_symlink/backup:/app/backup
+    restart: unless-stopped
+
 # 目录映射与cd2挂载
 
 对于docker容器的目录映射，我的建议是：
