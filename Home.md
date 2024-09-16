@@ -68,40 +68,33 @@ cd2的挂载有时候会不稳定，出现短暂性的掉盘，ck失效也会导
 
 掉盘检测的设置教程:
 
-- 先在本地创建一个文本文件,注意,**这个文件不能是空文件,里面随便写几个字符**,文件名称可以自定义,比如我的文件名"sign.txt",然后上传到你要检测的网盘中的某个文件夹,比如我要指定的文件夹是"/Users/shenxian/CloudNAS/CloudDrive2/115/看剧/Nas"
+- 先在本地创建一个文本文件,注意,**这个文件不能是空文件,里面随便写几个字符**,文件名称可以自定义,比如我的文件名"sign.txt",然后上传到你要检测的网盘中的某个文件夹,比如我要指定的文件夹是"/mnt/CloudNAS/CloudDrive2/115/看剧/Nas"
 
-- 如下图，点击浏览，找到刚刚上传的文件夹,选中它，点击保存后，再后面加上"/sign.txt"，完整的路径为 "/Users/shenxian/CloudNAS/CloudDrive2/115/看剧/Nas"
+- 如下图，点击浏览，找到刚刚上传的文件夹,选中它，点击保存后，再后面加上"/sign.txt"，完整的路径为 "/mnt/CloudNAS/CloudDrive2/115/看剧/Nas/sign.txt"
 
-<img width="782" alt="image" src="https://github.com/user-attachments/assets/9d85722e-801a-4dba-a43d-b3a04bdf55c5">
-
-<img width="481" alt="image" src="https://github.com/user-attachments/assets/d737577b-5cae-4107-9c92-70500689f41d">
+<img width="480" alt="image" src="https://github.com/user-attachments/assets/2c224817-0952-4d16-b9bc-df5449f37eaf">
 
 <img width="813" alt="image" src="https://github.com/user-attachments/assets/8b725f92-d919-4a57-a58f-690e4f2f13fc">
+
 
 - 获取文件链接
 
 （1）挂载类型为cd2:打开cd2网页，找到刚刚的文件，选中这个文件，右键上方菜单栏中的下载图标，点击复制链接，获取到的链接为"http://192.168.9.89:19798/static/http/localhost:19798/False/%2F115%2F%E7%9C%8B%E5%89%A7%2FNas%2Fsign.txt"
 
-<img width="655" alt="image" src="https://github.com/user-attachments/assets/537dff0d-fbbc-40c6-836a-7845467d6a42">
-
-<img width="609" alt="image" src="https://github.com/user-attachments/assets/18488c57-fe7b-40b2-9894-aa69e00d10eb">
+<img width="710" alt="image" src="https://github.com/user-attachments/assets/82724406-a892-4964-a352-e3fa6e04890d">
 
 （2）挂载类型为alist:打开alist的网页，找到刚刚的文件，右键复制链接，获取到的链接为"http://192.168.9.89:5244/d/115/%E7%9C%8B%E5%89%A7/Nas/sign.txt"
 
 注意要把链接里的"/d"给去掉 => "http://192.168.9.89:5244/115/%E7%9C%8B%E5%89%A7/Nas/sign.txt"
 
-<img width="716" alt="image" src="https://github.com/user-attachments/assets/ff460f57-0e48-43f4-92c8-eaa77248a186">
+<img width="573" alt="image" src="https://github.com/user-attachments/assets/9df31af9-7306-4f59-b807-787a9f3597b4">
 
 **注意:**挂载类型为alist时，需要去alist中的**全局**和**存储**中添加的网盘中关闭签名，关闭方法如下图
 
-<img width="683" alt="image" src="https://github.com/user-attachments/assets/f8afb949-a622-45bc-acf9-1df9c5c8cf90">
+<img width="726" alt="image" src="https://github.com/user-attachments/assets/82023192-ace1-4ead-86ff-be7bdd9a166f">
 
-<img width="560" alt="image" src="https://github.com/user-attachments/assets/6b0c5d52-8e3e-429f-abca-7d32479e035f">
-
-
+<img width="676" alt="image" src="https://github.com/user-attachments/assets/3d73a1bd-8a13-45e3-8545-8428c04820dd">
 
 将上面获取的链接填入"文件链接"中
-
-<img width="717" alt="image" src="https://github.com/user-attachments/assets/6cf9862d-7a65-4108-ba5b-23cfd3e9c194">
 
 - 保存当前配置后，重启AS即可
