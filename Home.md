@@ -115,7 +115,7 @@ cd2的挂载有时候会不稳定，出现短暂性的掉盘，ck失效也会导
 你可以为不同的分享链接设置多个文件夹 CID。
 在发送链接给 TG 机器人时，可以选择要保存的目录。
 
-· 注意事项：
+- 注意事项：
 给机器人发送分享链接时，仅需要链接和提取码，确保没有多余的内容。
 
 ![telegram-cloud-photo-size-5-6082598243432252362-y](https://github.com/user-attachments/assets/f73ae96c-8e6d-4d5b-b26a-d5d08aa7f388)
